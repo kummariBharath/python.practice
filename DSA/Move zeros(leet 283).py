@@ -1,10 +1,15 @@
+#the k will wait at '0' element and i traverse to non-zero digit and then copy into k position
 nums=[1,0,0,4,6]
-k=0
+k=0   
+nums[k]=nums[i]
 for i in range(len(nums)):
-    if nums[i]!= 0 :
-        nums[k]=nums[i]
+    if nums[i]!= 0 :            
         k+=1
-return k 
+while k<len(nums):
+    nums[k]=0
+    k+=1
+print(nums) 
+
 
 
 
