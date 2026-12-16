@@ -1,6 +1,10 @@
-arr1=[1,2,3,4,5,5,6]
-arr2=[4,5,6,7,8,9]
-arr3=arr1+arr2
-print(arr3)
-s=set(arr3)
-print(s)
+a=[1,2,2,3]
+b=[2,2,3,4]
+s=set()
+for i in range(len(a)):
+    for j in range(len(b)):
+        if a[i] and b[j] not in s:
+            s.add(a[i])
+            s.add(b[j])
+print(sorted(s))            
+        
