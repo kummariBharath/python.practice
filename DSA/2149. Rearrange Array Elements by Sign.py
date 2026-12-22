@@ -1,4 +1,4 @@
-#Brute Force
+#Brute Force solution (75 ms with O(n ) complexity  )
 class Solution:
     def rearrangeArray(self, nums: list[int]) -> list[int]: 
         p=[]
