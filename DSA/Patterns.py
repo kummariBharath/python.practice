@@ -39,3 +39,5 @@ for i in range(n-1,-1,-1):
     for j in range(1,i+2):
         print(j,end=" ")
     print()    
+
+# Pattern 7:
