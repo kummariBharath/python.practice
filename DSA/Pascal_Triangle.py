@@ -19,6 +19,6 @@ def generate_pascal_brute(N):
     return triangle
 
 # Example for N = 5
-print(generate_pascal_brute(5))
+print(generate_pascal_brute(4))
 
 
