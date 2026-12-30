@@ -2,15 +2,34 @@ class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
         i=0
-        left=i+1
-        right=len(nums)-1
         result=[]
         for i in range(len(nums)-2):
+            if i>0 and  nums[i] == nums[i-1]:
+                continue    
+            left = i+1
+            right = len(nums)-1
             while left<right:
-                total=nums[i]+ nums[j] + nums[k]
-                if total < 0 :
+                sum = nums[i] + nums[left] + nums[right]
+                if sum == 0:
+                    result.append([nums[i],nums[left],nums[right]])
                     left+=1
-                if total > 0 :
                     right-=1
-                if total == 0 :
-                    result.append([i,j,k])
+                    while left<right and nums[left]==nums[left-1]: 
+                        left+=1
+                    while left<right and nums[right]==nums[right+1]:
+                        right-=1
+                elif sum<0:
+                    left+=1
+                else:
+                    right-=1  
+                
+        return result   
+
+c=Solution()
+print(c.threeSum([-1,0,1,2,-1,-4]))
+
+"""
+complexity analysis:
+ sorting the array takes O(nlogn) time and traversing the array takes O(n^2) time. Therefore, the overall time complexity is O(n^2).
+ space complexity is O(1) as we are not using any extra space except for the output list.
+""" 
